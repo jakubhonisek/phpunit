@@ -61,7 +61,7 @@ final readonly class MetadataCollection implements Countable, IteratorAggregate
      */
     public function isEmpty(): bool
     {
-        return $this->count() === 0;
+        return $this->metadata === [];
     }
 
     /**
@@ -70,7 +70,7 @@ final readonly class MetadataCollection implements Countable, IteratorAggregate
      */
     public function isNotEmpty(): bool
     {
-        return $this->count() > 0;
+        return $this->metadata !== [];
     }
 
     public function getIterator(): MetadataCollectionIterator
