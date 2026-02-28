@@ -10,7 +10,7 @@
 namespace PHPUnit\Util;
 
 use function array_keys;
-use function array_merge;
+use function array_push;
 use function array_reverse;
 use function assert;
 use PHPUnit\Framework\Assert;
@@ -109,7 +109,7 @@ final readonly class Reflection
         $methods = [];
 
         foreach ($classNames as $className) {
-            $methods = array_merge($methods, $methodsByClass[$className]);
+            array_push($methods, ...$methodsByClass[$className]);
         }
 
         return $methods;

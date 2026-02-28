@@ -135,14 +135,18 @@ final class HookMethods
             return true;
         }
 
-        $metadata = Registry::parser()->forMethod($method->getDeclaringClass()->getName(), $method->getName());
+        foreach (Registry::parser()->forMethod($method->getDeclaringClass()->getName(), $method->getName()) as $metadata) {
+            if ($metadata->isBeforeClass() ||
+                $metadata->isBefore() ||
+                $metadata->isPreCondition() ||
+                $metadata->isPostCondition() ||
+                $metadata->isAfter() ||
+                $metadata->isAfterClass()) {
+                return true;
+            }
+        }
 
-        return $metadata->isBeforeClass()->isNotEmpty() ||
-            $metadata->isBefore()->isNotEmpty() ||
-            $metadata->isPreCondition()->isNotEmpty() ||
-            $metadata->isPostCondition()->isNotEmpty() ||
-            $metadata->isAfter()->isNotEmpty() ||
-            $metadata->isAfterClass()->isNotEmpty();
+        return false;
     }
 
     /**

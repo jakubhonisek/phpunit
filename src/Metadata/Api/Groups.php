@@ -52,17 +52,19 @@ final class Groups
 
         $groups = [];
 
-        foreach (Registry::parser()->forClassAndMethod($className, $methodName)->isGroup() as $group) {
-            assert($group instanceof Group);
-
-            $groups[] = $group->groupName();
-        }
-
-        if (!$includeVirtual) {
-            return self::$groupCache[$key] = array_unique($groups);
-        }
-
         foreach (Registry::parser()->forClassAndMethod($className, $methodName) as $metadata) {
+            if ($metadata->isGroup()) {
+                assert($metadata instanceof Group);
+
+                $groups[] = $metadata->groupName();
+
+                continue;
+            }
+
+            if (!$includeVirtual) {
+                continue;
+            }
+
             if ($metadata->isCoversClass()) {
                 assert($metadata instanceof CoversClass);
 

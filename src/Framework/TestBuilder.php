@@ -160,21 +160,27 @@ final readonly class TestBuilder
         $backupGlobals            = null;
         $backupGlobalsExcludeList = [];
 
-        if ($metadataForMethod->isBackupGlobals()->isNotEmpty()) {
-            $metadata = $metadataForMethod->isBackupGlobals()->asArray()[0];
+        $backupGlobalsForMethod = $metadataForMethod->isBackupGlobals();
+
+        if ($backupGlobalsForMethod->isNotEmpty()) {
+            $metadata = $backupGlobalsForMethod->asArray()[0];
 
             assert($metadata instanceof BackupGlobals);
 
             if ($metadata->enabled()) {
                 $backupGlobals = true;
             }
-        } elseif ($metadataForClass->isBackupGlobals()->isNotEmpty()) {
-            $metadata = $metadataForClass->isBackupGlobals()->asArray()[0];
+        } else {
+            $backupGlobalsForClass = $metadataForClass->isBackupGlobals();
 
-            assert($metadata instanceof BackupGlobals);
+            if ($backupGlobalsForClass->isNotEmpty()) {
+                $metadata = $backupGlobalsForClass->asArray()[0];
 
-            if ($metadata->enabled()) {
-                $backupGlobals = true;
+                assert($metadata instanceof BackupGlobals);
+
+                if ($metadata->enabled()) {
+                    $backupGlobals = true;
+                }
             }
         }
 
@@ -187,21 +193,27 @@ final readonly class TestBuilder
         $backupStaticProperties            = null;
         $backupStaticPropertiesExcludeList = [];
 
-        if ($metadataForMethod->isBackupStaticProperties()->isNotEmpty()) {
-            $metadata = $metadataForMethod->isBackupStaticProperties()->asArray()[0];
+        $backupStaticPropertiesForMethod = $metadataForMethod->isBackupStaticProperties();
+
+        if ($backupStaticPropertiesForMethod->isNotEmpty()) {
+            $metadata = $backupStaticPropertiesForMethod->asArray()[0];
 
             assert($metadata instanceof BackupStaticProperties);
 
             if ($metadata->enabled()) {
                 $backupStaticProperties = true;
             }
-        } elseif ($metadataForClass->isBackupStaticProperties()->isNotEmpty()) {
-            $metadata = $metadataForClass->isBackupStaticProperties()->asArray()[0];
+        } else {
+            $backupStaticPropertiesForClass = $metadataForClass->isBackupStaticProperties();
 
-            assert($metadata instanceof BackupStaticProperties);
+            if ($backupStaticPropertiesForClass->isNotEmpty()) {
+                $metadata = $backupStaticPropertiesForClass->asArray()[0];
 
-            if ($metadata->enabled()) {
-                $backupStaticProperties = true;
+                assert($metadata instanceof BackupStaticProperties);
+
+                if ($metadata->enabled()) {
+                    $backupStaticProperties = true;
+                }
             }
         }
 
@@ -229,10 +241,11 @@ final readonly class TestBuilder
      */
     private function shouldGlobalStateBePreserved(string $className, string $methodName): ?bool
     {
-        $metadataForMethod = MetadataRegistry::parser()->forMethod($className, $methodName);
+        $metadataForMethod  = MetadataRegistry::parser()->forMethod($className, $methodName);
+        $preserveForMethod  = $metadataForMethod->isPreserveGlobalState();
 
-        if ($metadataForMethod->isPreserveGlobalState()->isNotEmpty()) {
-            $metadata = $metadataForMethod->isPreserveGlobalState()->asArray()[0];
+        if ($preserveForMethod->isNotEmpty()) {
+            $metadata = $preserveForMethod->asArray()[0];
 
             assert($metadata instanceof PreserveGlobalState);
 
@@ -240,9 +253,10 @@ final readonly class TestBuilder
         }
 
         $metadataForClass = MetadataRegistry::parser()->forClass($className);
+        $preserveForClass = $metadataForClass->isPreserveGlobalState();
 
-        if ($metadataForClass->isPreserveGlobalState()->isNotEmpty()) {
-            $metadata = $metadataForClass->isPreserveGlobalState()->asArray()[0];
+        if ($preserveForClass->isNotEmpty()) {
+            $metadata = $preserveForClass->asArray()[0];
 
             assert($metadata instanceof PreserveGlobalState);
 
